@@ -1,0 +1,8 @@
+[project]
+name = "advent-of-code-2026"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "advent-of-code-data>=2.2.1",
+    "pyperclip>=1.11.0",
+]
