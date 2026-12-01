@@ -27,17 +27,17 @@ TEST_OUTPUT1 = 186276
 TEST_OUTPUT2 = 193050
 
 def process_data(d: list[str]):
-    return Counter(map(int, d))
+    return Counter(d)
 
-@run_solver("Part 1", submit_result=True, tests=[(TEST_INPUT, TEST_OUTPUT1)])
+@run_solver("Part 1", submit_result=True, benchmark=True, tests=[(TEST_INPUT, TEST_OUTPUT1)])
 def part1(d: list[str]) -> int:
     data = process_data(d)
-    return prod(sorted(data, key=data.get, reverse=True)[:3])
+    return prod(map(int, sorted(data, key=data.get, reverse=True)[:3]))
 
-@run_solver("Part 2", submit_result=True, tests=[(TEST_INPUT, TEST_OUTPUT2)])
+@run_solver("Part 2", submit_result=True, benchmark=True, tests=[(TEST_INPUT, TEST_OUTPUT2)])
 def part2(d: list[str]) -> int:
     data = process_data(d)
-    return prod(sorted(data, key=data.get)[:3])
+    return prod(map(int, sorted(data, key=data.get)[:3]))
 
 if __name__ == '__main__':
     part1()
