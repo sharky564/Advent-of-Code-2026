@@ -6,8 +6,7 @@ TEST_INPUT2 = ['rybryb', 'vrvbvg', 'groovyyoyo', 'roygbvroygbvroygbv']
 TEST_OUTPUT2 = [32, 33, 55, 103]
 
 ORDER = 'roygbv'
-UP = [a + b for i, a in enumerate(ORDER) for b in ORDER[i + 1:]]  # the 15 pairs that move forward without wrapping
-
+UP = [a + b for i, a in enumerate(ORDER) for b in ORDER[i + 1:]]
 def process_data(d: list[str]):
     return d[0]
 
