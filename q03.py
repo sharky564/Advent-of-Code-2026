@@ -99,7 +99,7 @@ def process_data(d: list[str]):
     G = int(''.join('0' * L + row.translate(BIN) for row in d[::-1]), 2)
     return L, W, G
 
-@run_solver("Part 1", submit_result=True, tests=[*zip(TEST_INPUTS1, TEST_OUTPUT1)])
+@run_solver("Part 1", submit_result=True, benchmark=True, tests=[*zip(TEST_INPUTS1, TEST_OUTPUT1)])
 def part1(d: list[str]) -> int:
     data = process_data(d)
     L, W, G = data
@@ -109,7 +109,7 @@ def part1(d: list[str]) -> int:
         count += (S & (S >> k * W)).bit_count()
     return count
 
-@run_solver("Part 2", submit_result=True, tests=[*zip(TEST_INPUTS2, TEST_OUTPUT2)])
+@run_solver("Part 2", submit_result=True, benchmark=True, tests=[*zip(TEST_INPUTS2, TEST_OUTPUT2)])
 def part2(d: list[str]) -> int:
     data = process_data(d)
     L, W, G = data
