@@ -37,9 +37,6 @@ def part1(d: list[str]) -> int:
                 queue.append(v)
     return max_v
 
-
-
-
 @run_solver("Part 2", submit_result=True, tests=[])
 def part2(d: list[str]) -> int:
     data = process_data(d)

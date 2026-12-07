@@ -8,10 +8,12 @@ import statistics
 import sys
 import time
 from pathlib import Path
+import os
 
 from aocd import submit
 from aocd.models import Puzzle  # caches inputs and accepted answers on disk
 
+# os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 sys.stdout.reconfigure(encoding="utf-8")  # ✔/✘ crash on cp1252 when output is piped
 
 DEBUG = True
