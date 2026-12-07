@@ -45,12 +45,7 @@ def clash_lags(codes: np.ndarray, D: int) -> bytes:
     size = sfft.next_fast_len(len(codes) + D, real=True)
     lut = LUT32 if size <= 1 << 17 else LUT64
     F = sfft.rfft(lut[:, codes], size)
-    P = F[0].real ** 2
-    P += F[0].imag ** 2
-    P -= F[1].real ** 2
-    P -= F[1].imag ** 2
-    P -= F[2].real ** 2
-    P -= F[2].imag ** 2
+    P = sum(map(lambda a: a[0] * a[1], zip([1, -1, -1], map(lambda t: t.real**2 + t.imag**2, F))))
     return (sfft.irfft(P, size)[:D + 1] > 0.25).tobytes()
 
 
