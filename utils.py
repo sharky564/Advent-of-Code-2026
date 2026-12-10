@@ -15,6 +15,7 @@ from aocd.models import Puzzle  # caches inputs and accepted answers on disk
 
 # os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 sys.stdout.reconfigure(encoding="utf-8")  # ✔/✘ crash on cp1252 when output is piped
+sys.setrecursionlimit(100000)
 
 DEBUG = True
 COPY_TO_CLIPBOARD = False
